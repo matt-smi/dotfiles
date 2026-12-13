@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set the wallpaper and recolor Ghostty, Rofi, btop, Waybar, Neovim, GTK apps and Hyprland borders to match it.
+# Set the wallpaper and recolor Ghostty, Rofi, btop, Waybar, Dunst, Neovim, GTK apps and Hyprland borders to match it.
 # Usage: set-wall <image>
 set -euo pipefail
 
@@ -28,6 +28,7 @@ Linux)
   # Ghostty reloads its config on SIGUSR2. `|| true`: it may not be running.
   pkill -USR2 -x ghostty || true
   pkill -USR2 -x btop || true # btop 1.4 reloads its theme on this too
+  dunstctl reload >/dev/null 2>&1 || true # notification colors
   # Restyle Waybar in place (SIGUSR2 would rebuild the bar). It watches style.css
   # but not the colors file that imports, so rewrite style.css with its own bytes.
   dd if="$repo/waybar/style.css" of="$repo/waybar/style.css" conv=notrunc status=none

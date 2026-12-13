@@ -1,0 +1,9 @@
+# Layout only. Colors come from set-wall (dunstrc.d/50-colors.conf).
+[global]
+    font = JetBrainsMono Nerd Font 10
+    corner_radius = 10
+    frame_width = 2
+    gap_size = 6
+    padding = 10
+    horizontal_padding = 12
+    text_icon_padding = 10
