@@ -8,7 +8,7 @@
     // Choose the order of the modules
     "modules-left": ["cpu", "memory"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["pulseaudio", "clock"],
+    "modules-right": ["tray", "pulseaudio", "clock"],
 
     // Module Configurations
     "hyprland/workspaces": {
@@ -18,6 +18,9 @@
             "default": "",
             "urgent": ""
 	}
+    },
+    "tray": {
+        "spacing": 10
     },
     "clock": {
         "format": "{:%m/%d %I:%M}",

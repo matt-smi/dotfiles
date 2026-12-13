@@ -430,6 +430,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("wl-clip-persist --clipboard regular") -- keep the clipboard after apps close (memory only)
     hl.exec_cmd("waybar")
+    hl.exec_cmd("tailscale systray")
 end)
 
 -- Wallpaper border colors from set-wall; these override the colors above.
