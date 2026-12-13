@@ -8,6 +8,17 @@
     bg-alt:      #3B4252CC;
     border-col:  #4C566A;
 
+    /* rofi's built-in theme is still loaded underneath this one and colors
+       list rows from these names. Point them at the palette above, or they
+       stay Solarized (blue, cream). */
+    foreground:                 @fg;
+    background:                 transparent;
+    lightbg:                    transparent;
+    blue:                       @active;
+    red:                        @urgent;
+    selected-normal-background: @bg-alt;
+    selected-normal-foreground: @accent;
+
     background-color: transparent;
     text-color:       @fg;
     font:            "JetBrainsMono Nerd Font 11";
@@ -100,3 +111,7 @@ button selected {
   border: 2px;
   border-color: @accent;
 }
+
+/* Wallpaper colors from set-wall; these override the palette above.
+   The leading ? means a missing file is ignored. */
+?import "~/.local/state/wallpaper-theme/rofi.rasi"

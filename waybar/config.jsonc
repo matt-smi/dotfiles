@@ -1,5 +1,6 @@
 {
     "layer": "top",
+    "reload_style_on_change": true,
     "position": "top",
     "height": 26,
     "spacing": 0,
@@ -20,7 +21,6 @@
     },
     "clock": {
         "format": "{:%m/%d %I:%M}",
-	"timezone": "America/Vancouver",
 	"tooltip": false
     },
     "pulseaudio": {

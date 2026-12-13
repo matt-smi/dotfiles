@@ -2,7 +2,7 @@
 font-family = "Hack Nerd Font Mono"
 
 # Colors (Everforest-style)
-background = 272e33
+background = 1e2326
 foreground = d8caac
 cursor-color = d8caac
 selection-foreground = d8caac
@@ -26,8 +26,8 @@ palette = 7=#868d80
 palette = 15=#868d80
 
 # Transparency
-background-opacity = 0.40
-background-blur = 40
+background-opacity = 0.9
+background-blur = 80
 
 # Window
 window-padding-x = 20
@@ -35,9 +35,16 @@ window-padding-y = 20
 macos-titlebar-style = hidden
 quit-after-last-window-closed = true
 resize-overlay = never
+confirm-close-surface = false
+app-notifications = no-config-reload
+progress-style = false
 
 # Shell integration + SSH
 shell-integration-features = ssh-terminfo,ssh-env
 
 # Keybinds
 keybind = cmd+t=new_window
+
+# Wallpaper colors from set-wall; these override the colors above.
+# The leading ? means a missing file is ignored.
+config-file = ?~/.local/state/wallpaper-theme/ghostty

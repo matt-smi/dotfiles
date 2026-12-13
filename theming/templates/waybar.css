@@ -1,0 +1,4 @@
+/* Generated from the wallpaper by set-wall. Edit theming/templates/waybar.css instead. */
+@define-color wall_bg {{colors.surface.default.hex}};
+@define-color wall_fg {{colors.on_surface.default.hex}};
+@define-color wall_accent {{colors.primary.default.hex}};

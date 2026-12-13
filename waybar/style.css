@@ -1,3 +1,6 @@
+/* Wallpaper colors from set-wall (./install writes a fallback). */
+@import "../../.local/state/wallpaper-theme/waybar.css";
+
 * {
     border: none;
     border-radius: 0;
@@ -7,8 +10,8 @@
 }
 
 window#waybar {
-    background: rgba(0, 0, 0, 0.5);
-    color: white;
+    background: alpha(@wall_bg, 0.7);
+    color: @wall_fg;
     border-radius: 0 0 10px 10px;
 }
 
@@ -40,12 +43,12 @@ window#waybar {
     box-shadow: none;
     text-shadow: none;
     transition: none;
-    color: white;
+    color: @wall_fg;
 }
 
 #workspaces button:hover {
     background: transparent;
-    color: rgba(255, 255, 255, 0.5);
+    color: alpha(@wall_accent, 0.6);
 
     border: none;
     border-top: none;
@@ -55,6 +58,7 @@ window#waybar {
 }
 
 #workspaces button.active {
+    color: @wall_accent;
     border: none;
     border-top: none;
     box-shadow: none;

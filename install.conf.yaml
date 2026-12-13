@@ -1,0 +1,15 @@
+# Shared across every machine. OS-specific links live in linux.conf.yaml / macos.conf.yaml.
+- defaults:
+    link:
+      create: true   # make parent dirs as needed
+      relink: true   # replace stale symlinks
+
+# Remove dead symlinks that point into this repo (e.g. after moving/renaming files).
+- clean: ['~', '~/.config', '~/.local/share/applications']
+
+- link:
+    ~/.local/bin/set-wall: bin/set-wall
+    ~/.zshrc: zsh/zshrc
+    ~/.hushlogin: zsh/hushlogin
+    ~/.config/ghostty: ghostty
+    ~/.config/starship.toml: starship/starship.toml

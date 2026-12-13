@@ -1,0 +1,39 @@
+export PATH="$HOME/.local/bin:$PATH"
+
+# History, shared between open terminals
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=10000
+setopt extended_history share_history hist_ignore_dups hist_ignore_space hist_verify
+
+# Keys (emacs style). Up/Down search history for what's already typed.
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+
+# Tab completion: menu you can arrow through, ignores case
+autoload -Uz compinit
+mkdir -p "$HOME/.cache/zsh"
+compinit -d "$HOME/.cache/zsh/zcompdump"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*'
+setopt complete_in_word always_to_end
+
+# Conveniences
+setopt auto_cd interactive_comments
+alias ..='cd ..'
+alias ...='cd ../..'
+# GNU ls (Linux) and BSD ls (macOS) spell color differently
+if ls --color -d . >/dev/null 2>&1; then alias ls='ls --color=auto'; else alias ls='ls -G'; fi
+
+eval "$(starship init zsh)"

@@ -1,0 +1,46 @@
+# matugen config, used by bin/set-wall. Relative paths resolve from this folder.
+[config]
+# Reuse an image's colors on later runs. The cache doesn't notice edits to
+# custom_colors below: after changing those, delete ~/.cache/matugen.
+caching = true
+
+# Terminal hues, shifted by matugen toward the wallpaper so they stay recognisable
+# (red still reads as red). Starting values are the old Everforest-style palette.
+[config.custom_colors]
+red = "#e68183"
+green = "#a7c080"
+yellow = "#d9bb80"
+blue = "#83b6af"
+magenta = "#d39bb6"
+cyan = "#87c095"
+
+[templates.ghostty]
+input_path = "templates/ghostty"
+output_path = "~/.local/state/wallpaper-theme/ghostty"
+
+[templates.hyprland]
+input_path = "templates/hyprland.lua"
+output_path = "~/.local/state/wallpaper-theme/hyprland.lua"
+
+[templates.rofi]
+input_path = "templates/rofi.rasi"
+output_path = "~/.local/state/wallpaper-theme/rofi.rasi"
+
+[templates.btop]
+input_path = "templates/btop.theme"
+output_path = "~/.config/btop/themes/matugen.theme"
+
+[templates.waybar]
+input_path = "templates/waybar.css"
+output_path = "~/.local/state/wallpaper-theme/waybar.css"
+
+# GTK 3 apps such as Thunar. A small theme layered on
+# adw-gtk3 (which reads these names), so set-wall can reload it in open windows.
+[templates.gtk3]
+input_path = "templates/gtk.css"
+output_path = "~/.local/share/themes/wallpaper/gtk-3.0/gtk.css"
+
+# GTK 4 apps such as pavucontrol: same theme, GTK 4 half.
+[templates.gtk4]
+input_path = "templates/gtk4.css"
+output_path = "~/.local/share/themes/wallpaper/gtk-4.0/gtk.css"

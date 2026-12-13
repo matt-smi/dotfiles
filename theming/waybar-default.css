@@ -1,0 +1,4 @@
+/* Used by Waybar until set-wall has run once. */
+@define-color wall_bg #000000;
+@define-color wall_fg #ffffff;
+@define-color wall_accent #ffffff;

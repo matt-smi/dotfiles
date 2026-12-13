@@ -1,0 +1,24 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+
+- link:
+    ~/.config/hypr/hyprland.conf: hypr/hyprland.conf
+    ~/.config/hypr/hyprland.lua: hypr/hyprland.lua
+    ~/.config/rofi: rofi
+    ~/.config/waybar: waybar
+    ~/.local/share/icons: desktop/icons
+    ~/.local/share/applications/:
+      glob: true
+      path: desktop/applications/*.desktop
+
+- shell:
+    - command: command -v thunar >/dev/null && xdg-mime default thunar.desktop inode/directory || true
+      description: Making Thunar the default file manager
+    - command: 't=adw-gtk3-dark; [ -e ~/.local/share/themes/wallpaper/gtk-3.0/gtk.css ] && t=wallpaper; [ -d /usr/share/themes/adw-gtk3-dark ] && gsettings set org.gnome.desktop.interface gtk-theme $t || true'
+      description: Selecting the GTK theme
+    - command: f=~/.local/state/wallpaper-theme/waybar.css; [ -e "$f" ] || { mkdir -p "${f%/*}" && cp theming/waybar-default.css "$f"; }
+      description: Adding fallback Waybar colors
+    - command: command -v hyprctl >/dev/null && hyprctl reload >/dev/null || true
+      description: Reloading Hyprland

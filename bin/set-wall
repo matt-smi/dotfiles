@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Set the wallpaper and recolor Ghostty, Rofi, btop, Waybar and Hyprland borders to match it.
+# Usage: set-wall <image>
+set -euo pipefail
+
+[[ $# -eq 1 && -f $1 ]] || { echo "usage: set-wall <image>" >&2; exit 1; }
+img="$(cd "$(dirname -- "$1")" && pwd)/$(basename -- "$1")"
+
+# Follow the ~/.local/bin symlink back to the repo.
+repo="$(dirname -- "$(dirname -- "$(readlink -f "${BASH_SOURCE[0]}")")")"
+
+PATH="$PATH:$HOME/.cargo/bin" # where `cargo install matugen` puts it on macOS
+command -v matugen >/dev/null || { echo "set-wall: matugen is not installed" >&2; exit 1; }
+
+mkdir -p "$HOME/.local/state/wallpaper-theme"
+# Wallpaper first: it shows while the colors are still being generated.
+if [[ $(uname -s) == Linux ]]; then
+  awww img --transition-type fade --transition-duration 0.8 --transition-fps 60 "$img"
+fi
+matugen image "$img" --config "$repo/theming/config.toml" --mode dark --source-color-index 0 --contrast 0.3 --quiet
+
+case "$(uname -s)" in
+Linux)
+  hyprctl reload >/dev/null || true # picks up the new border colors
+  # Ghostty reloads its config on SIGUSR2. `|| true`: it may not be running.
+  pkill -USR2 -x ghostty || true
+  pkill -USR2 -x btop || true # btop 1.4 reloads its theme on this too
+  # Restyle Waybar in place (SIGUSR2 would rebuild the bar). It watches style.css
+  # but not the colors file that imports, so rewrite style.css with its own bytes.
+  dd if="$repo/waybar/style.css" of="$repo/waybar/style.css" conv=notrunc status=none
+  # Open GTK apps re-read a theme when its name changes. Alternate between two
+  # names for the same files: going via another theme flashes light.
+  ln -sfn wallpaper "$HOME/.local/share/themes/wallpaper-alt"
+  next=wallpaper
+  [[ $(gsettings get org.gnome.desktop.interface gtk-theme) == "'wallpaper'" ]] && next=wallpaper-alt
+  gsettings set org.gnome.desktop.interface gtk-theme "$next"
+  ;;
+Darwin)
+  osascript - "$img" <<'APPLESCRIPT'
+on run argv
+  tell application "System Events" to tell every desktop to set picture to (item 1 of argv)
+end run
+APPLESCRIPT
+  echo "Press cmd+shift+, in Ghostty to load the new colors."
+  ;;
+esac

@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal = "ghostty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu = "rofi -show drun"
 
 --################
@@ -326,7 +326,7 @@ hl.config({
         rounding_power = 2,
         -- Change transparency of focused and unfocused windows
         active_opacity = 1.0,
-        inactive_opacity = 0.97,
+        inactive_opacity = 0.985,
         shadow = {
             enabled = true,
             range = 4,
@@ -430,3 +430,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("waybar")
 end)
+
+-- Wallpaper border colors from set-wall; these override the colors above.
+-- pcall: the file doesn't exist until set-wall has run once.
+pcall(dofile, os.getenv("HOME") .. "/.local/state/wallpaper-theme/hyprland.lua")
