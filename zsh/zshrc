@@ -33,6 +33,7 @@ setopt complete_in_word always_to_end
 setopt auto_cd interactive_comments
 alias ..='cd ..'
 alias ...='cd ../..'
+alias vim=nvim
 # GNU ls (Linux) and BSD ls (macOS) spell color differently
 if ls --color -d . >/dev/null 2>&1; then alias ls='ls --color=auto'; else alias ls='ls -G'; fi
 

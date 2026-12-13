@@ -1,4 +1,4 @@
--- Generated from the wallpaper by set-wall. Edit theming/templates/hyprland.lua instead.
+-- Source: theming/templates/hyprland.lua. Make changes there; set-wall overwrites generated copies.
 hl.config({
     general = {
         col = {

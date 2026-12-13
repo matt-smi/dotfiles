@@ -1,4 +1,4 @@
-# Generated from the wallpaper by set-wall. Edit theming/templates/btop.theme instead.
+# Source: theming/templates/btop.theme. Make changes there; set-wall overwrites generated copies.
 # main_bg is empty so the terminal background (and its transparency) shows through.
 theme[main_bg]=""
 theme[main_fg]="{{colors.on_surface.default.hex}}"

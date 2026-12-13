@@ -1,4 +1,4 @@
-# Generated from the wallpaper by set-wall. Edit theming/templates/ghostty instead.
+# Source: theming/templates/ghostty. Make changes there; set-wall overwrites generated copies.
 background = {{colors.surface_container.default.hex}}
 foreground = {{colors.on_surface.default.hex}}
 cursor-color = {{colors.primary.default.hex}}

@@ -44,3 +44,7 @@ output_path = "~/.local/share/themes/wallpaper/gtk-3.0/gtk.css"
 [templates.gtk4]
 input_path = "templates/gtk4.css"
 output_path = "~/.local/share/themes/wallpaper/gtk-4.0/gtk.css"
+
+[templates.nvim]
+input_path = "templates/nvim.lua"
+output_path = "~/.local/state/wallpaper-theme/nvim.lua"

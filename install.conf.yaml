@@ -12,4 +12,5 @@
     ~/.zshrc: zsh/zshrc
     ~/.hushlogin: zsh/hushlogin
     ~/.config/ghostty: ghostty
+    ~/.config/nvim: nvim
     ~/.config/starship.toml: starship/starship.toml

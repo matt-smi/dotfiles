@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set the wallpaper and recolor Ghostty, Rofi, btop, Waybar and Hyprland borders to match it.
+# Set the wallpaper and recolor Ghostty, Rofi, btop, Waybar, Neovim, GTK apps and Hyprland borders to match it.
 # Usage: set-wall <image>
 set -euo pipefail
 
