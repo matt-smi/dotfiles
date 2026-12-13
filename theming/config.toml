@@ -48,3 +48,7 @@ output_path = "~/.local/share/themes/wallpaper/gtk-4.0/gtk.css"
 [templates.nvim]
 input_path = "templates/nvim.lua"
 output_path = "~/.local/state/wallpaper-theme/nvim.lua"
+
+[templates.tmux]
+input_path = "templates/tmux.conf"
+output_path = "~/.local/state/wallpaper-theme/tmux.conf"

@@ -19,6 +19,9 @@ if [[ $(uname -s) == Linux ]]; then
 fi
 matugen image "$img" --config "$repo/theming/config.toml" --mode dark --source-color-index 0 --contrast 0.3 --quiet
 
+# Recolor a running tmux server, if there is one.
+tmux source-file "$HOME/.local/state/wallpaper-theme/tmux.conf" 2>/dev/null || true
+
 case "$(uname -s)" in
 Linux)
   hyprctl reload >/dev/null || true # picks up the new border colors

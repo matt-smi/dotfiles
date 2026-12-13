@@ -21,7 +21,7 @@ and re-run `./install`. It's safe to re-run; `./install -n` does a dry run.
 ## Wallpaper colors
 
 `set-wall <image>` sets the wallpaper and recolors Ghostty
-(plus Neovim, btop, GTK apps (Thunar, pavucontrol), Waybar, Rofi and Hyprland's window borders) to match, using [matugen](https://github.com/InioX/matugen).
+(plus tmux, Neovim, btop, GTK apps (Thunar, pavucontrol), Waybar, Rofi and Hyprland's window borders) to match, using [matugen](https://github.com/InioX/matugen).
 
 * Arch: `sudo pacman -S matugen adw-gtk-theme`
 * macOS: `brew install rust && cargo install matugen`
