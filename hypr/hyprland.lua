@@ -326,7 +326,7 @@ hl.config({
         rounding_power = 2,
         -- Change transparency of focused and unfocused windows
         active_opacity = 1.0,
-        inactive_opacity = 0.985,
+        inactive_opacity = 0.93,
         shadow = {
             enabled = true,
             range = 4,
@@ -336,7 +336,7 @@ hl.config({
         -- https://wiki.hypr.land/Configuring/Variables/#blur
         blur = {
             enabled = true,
-            size = 3,
+            size = 5,
             passes = 1,
             vibrancy = 0.1696,
         },

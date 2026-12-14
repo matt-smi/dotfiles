@@ -27,7 +27,7 @@ palette = 15=#868d80
 
 # Transparency
 background-opacity = 0.9
-background-blur = 80
+background-blur = 20
 # Also see-through where an app paints a background, so Neovim in tmux matches.
 background-opacity-cells = true
 
