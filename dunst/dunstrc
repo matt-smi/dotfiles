@@ -1,5 +1,6 @@
 # Layout only. Colors come from set-wall (dunstrc.d/50-colors.conf).
 [global]
+    show_indicators = no # hide the (A)/(U) markers; actions still work
     font = JetBrainsMono Nerd Font 10
     corner_radius = 10
     frame_width = 2
