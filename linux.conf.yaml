@@ -4,7 +4,6 @@
       relink: true
 
 - link:
-    ~/.config/hypr/hyprland.conf: hypr/hyprland.conf
     ~/.config/hypr/hyprland.lua: hypr/hyprland.lua
     ~/.config/dunst/dunstrc: dunst/dunstrc
     ~/.config/rofi: rofi

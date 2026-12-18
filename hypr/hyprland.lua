@@ -334,6 +334,8 @@ hl.config({
             color = "rgba(1a1a1aee)",
         },
         -- https://wiki.hypr.land/Configuring/Variables/#blur
+        -- Blurs what is behind see-through windows such as Ghostty. Ghostty's own
+        -- background-blur does nothing here: it only works on macOS and KDE.
         blur = {
             enabled = true,
             size = 5,
